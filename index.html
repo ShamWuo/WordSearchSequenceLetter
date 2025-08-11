@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern Word Finder with search history, favorites, and word details.">
+    <meta name="keywords" content="Word Finder, Dictionary, Thesaurus">
+    <title>Word Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> font aswesomelib-->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://images.pexels.com/photos/414612/pexels-photo-414612.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Word Finder Logo" class="logo">
+                <h1>Word Finder</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-home" class="active">Home</a></li>
+                    <li><a href="#" id="nav-favorites">Favorites</a></li>
+                    <li><a href="#" id="nav-history">History</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+<!-- maain ------------------------------------------------ main -->
+    <main>
+        <section class="search-section">
+            <div class="search-container">
+                <h2>Find Words</h2>
+                <div class="input-group">
+                    <div class="search-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            name="searchInput"
+                            placeholder="Enter letters..." 
+                            aria-label="Letter sequence"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="filters">
+                        <select id="lengthFilter" aria-label="Filter by length">
+                            <option value="0">All Lengths</option>
+                            <option value="2">2 Letters</option>
+                            <option value="3">3 Letters</option>
+                            <option value="4">4 Letters</option>
+                            <option value="5">5 Letters</option>
+                            <option value="6">6 Letters</option>
+                            <option value="7">7 Letters</option>
+                            <option value="8">8 Letters</option>
+                            <option value="9">9 Letters</option>
+                        </select>
+
+                        <select id="lengthCondition" aria-label="Length condition">
+                            <option value="only">Only</option>
+                            <option value="higher">Or Higher</option>
+                            <option value="lower">Or Lower</option>
+                        </select>
+
+                        <button id="searchBtn" class="primary-btn">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="loading" class="loading hidden" role="status">
+                Searching...
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="results-container">
+                <ul id="resultList"></ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Serchbar -->
+    <aside id="historySidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Search History</h3>
+            <button class="close-sidebar">×</button>
+        </div>
+        <ul id="historyList"></ul>
+        <button id="clearHistoryBtn" class="secondary-btn">
+            Clear History
+        </button>
+    </aside>
+
+    <!--  -->
+    <aside id="favoritesSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Favorites</h3>
+            <button class="close-sidebar">×</button>
+        </div>
+        <ul id="favoritesList"></ul>
+        <button id="clearFavoritesBtn" class="secondary-btn">
+            Clear Favorites
+        </button>
+    </aside>
+
+    <!-- Word details -->
+    <div id="wordModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalWordTitle"></h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div id="modalWordDetails" class="modal-body"></div>
+            <div class="modal-footer">
+                <button id="modalCopyBtn" class="secondary-btn">
+                    Copy
+                </button>
+                <button id="modalFavoriteBtn" class="primary-btn">
+                    <span>Add to Favorites</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
